@@ -1,4 +1,4 @@
-package org.thingsboard.pe.app
+package org.thingsboard.pe.app2
 
 import androidx.annotation.NonNull
 import io.flutter.embedding.android.FlutterActivity

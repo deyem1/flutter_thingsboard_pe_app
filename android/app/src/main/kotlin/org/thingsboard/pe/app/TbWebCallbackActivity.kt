@@ -1,4 +1,4 @@
-package org.thingsboard.pe.app
+package org.thingsboard.pe.app2
 
 import android.app.Activity
 import android.net.Uri

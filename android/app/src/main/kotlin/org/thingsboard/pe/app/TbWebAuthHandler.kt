@@ -1,4 +1,4 @@
-package org.thingsboard.pe.app
+package org.thingsboard.pe.app2
 
 import android.content.Context
 import android.content.Intent

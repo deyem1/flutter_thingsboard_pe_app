@@ -26,7 +26,7 @@ void main() async {
       kDebugMode || EnvironmentVariables.verbose,
     );
   }
-
+ 
   try {
     getIt<IFirebaseService>().initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
