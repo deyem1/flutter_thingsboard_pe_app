@@ -961,13 +961,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.0.2"
-  hybreak_nfc4:
-    dependency: "direct overridden"
-    description:
-      path: "packages/hybreak_nfc4"
-      relative: true
-    source: path
-    version: "1.0.0+1"
   iconsax_flutter:
     dependency: transitive
     description:
@@ -1241,7 +1234,7 @@ packages:
     source: hosted
     version: "0.3.4"
   ndef_record:
-    dependency: "direct main"
+    dependency: "direct overridden"
     description:
       name: ndef_record
       sha256: "2761c19b73350fd0391a555b4843688b1cbf0feaefdd9dc0b40afd8be0179305"

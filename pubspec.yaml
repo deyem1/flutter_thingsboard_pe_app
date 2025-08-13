@@ -69,8 +69,6 @@ dependencies:
   # esp_provisioning_softap: ^1.0.3
   esp_provisioning_softap: # added to pubspec.yaml
     path: ./packages/esp_provisioning_softap
-  # hybreak_nfc4:
-  #   path: ./packages/hybreak_nfc4
   permission_handler: ^11.3.1
   wifi_scan: ^0.4.1+1
   open_settings_plus: ^0.4.0
@@ -80,7 +78,6 @@ dependencies:
   toastification: ^2.3.0
 
   
-  ndef_record: ^1.1.9
   
 
 
@@ -100,10 +97,9 @@ dependency_overrides:
   ndef_record: "<1.2.0"
   nfc_manager_ndef: ^1.0.1
   flutter_nfc_kit: ^3.6.0
-  nfc_manager: ^4.0.2
+  nfc_manager: ^4.0.0
   shared_preferences: ^2.5.3
-  hybreak_nfc4:
-    path: ./packages/hybreak_nfc4
+
 
 flutter:
   uses-material-design: true
