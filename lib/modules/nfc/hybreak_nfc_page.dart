@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_nfc_kit/flutter_nfc_kit.dart';
 import 'package:ndef/ndef.dart' as ndef;
+import 'package:lottie/lottie.dart';
 
 class HybreakNfcPage extends StatefulWidget {
   const HybreakNfcPage({super.key});
@@ -20,6 +21,7 @@ class _HybreakNfcPageState extends State<HybreakNfcPage> {
   String _statusText = 'Idle';
   String _outputText = '';
   bool _isBusy = false;
+  _ReadState _readState = _ReadState.idle;
 
   @override
   void dispose() {
@@ -37,6 +39,7 @@ class _HybreakNfcPageState extends State<HybreakNfcPage> {
       _isBusy = true;
       _statusText = 'Reading tag...';
       _outputText = '';
+      _readState = _ReadState.searching;
     });
 
     try {
@@ -60,11 +63,13 @@ class _HybreakNfcPageState extends State<HybreakNfcPage> {
       setState(() {
         _statusText = 'Read successful';
         _outputText = buffer.toString();
+        _readState = _ReadState.success;
       });
     } catch (e) {
       await FlutterNfcKit.finish(iosErrorMessage: 'Read error');
       setState(() {
         _statusText = 'Error: $e';
+        _readState = _ReadState.fail;
       });
     } finally {
       try {
@@ -180,6 +185,8 @@ class _HybreakNfcPageState extends State<HybreakNfcPage> {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
+            _ReadAnimation(state: _readState),
+            const SizedBox(height: 12),
             Card(
               elevation: 3,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
@@ -239,6 +246,31 @@ class _HybreakNfcPageState extends State<HybreakNfcPage> {
           ],
         ),
       ),
+    );
+  }
+}
+
+enum _ReadState { idle, searching, success, fail }
+
+class _ReadAnimation extends StatelessWidget {
+  const _ReadAnimation({required this.state});
+
+  final _ReadState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final String? url = switch (state) {
+      _ReadState.searching => 'https://lottie.host/7809b48b-b525-4071-a973-e9cb69b7250e/08Ibw1twUg.lottie',
+      _ReadState.success => 'https://lottie.host/a54d203e-cdb8-4fd6-a5df-c0955efc7ae7/GVI8IxCP4h.lottie',
+      _ReadState.fail => 'https://lottie.host/276a04e2-7138-4e65-b482-bdb481ec25c0/9pr62y48vi.lottie',
+      _ReadState.idle => null,
+    };
+
+    if (url == null) return const SizedBox.shrink();
+
+    return SizedBox(
+      height: 140,
+      child: Lottie.network(url),
     );
   }
 }
