@@ -22,7 +22,7 @@ import 'package:thingsboard_app/modules/url/url_page.dart';
 import 'package:thingsboard_app/thingsboard_client.dart';
 import 'package:thingsboard_app/utils/services/layouts/i_layout_service.dart';
 import 'package:thingsboard_app/utils/ui/tb_text_styles.dart';
-import 'package:thingsboard_app/modules/nfc/hybreak_nfc_page.dart';
+import 'package:thingsboard_app/modules/hybreak/home/hybreak_home_page.dart';
 
 class LayoutPagesBloc extends Bloc<LayoutPagesEvent, LayoutPagesState> {
   LayoutPagesBloc({
@@ -95,7 +95,7 @@ class LayoutPagesBloc extends Bloc<LayoutPagesEvent, LayoutPagesState> {
       case Pages.home:
         return HomePage(tbContext);
       case Pages.alarms:
-        return const HybreakNfcPage();
+        return HybreakHomePage(tbContext);
       case Pages.devices:
         return DevicesMainPage(tbContext);
       case Pages.customers:

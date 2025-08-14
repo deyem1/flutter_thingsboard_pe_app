@@ -15,6 +15,7 @@ import 'package:thingsboard_app/modules/home/home_routes.dart';
 import 'package:thingsboard_app/modules/main/main_routes.dart';
 import 'package:thingsboard_app/modules/more/more_routes.dart';
 import 'package:thingsboard_app/modules/notification/routes/notification_routes.dart';
+import 'package:thingsboard_app/modules/hybreak/shared/hybreak_routes.dart';
 import 'package:thingsboard_app/modules/profile/profile_routes.dart';
 import 'package:thingsboard_app/modules/tenant/tenant_routes.dart';
 import 'package:thingsboard_app/modules/url/url_routes.dart';
@@ -51,6 +52,7 @@ class ThingsboardAppRouter {
     CustomerRoutes(_tbContext).registerRoutes();
     TenantRoutes(_tbContext).registerRoutes();
     NotificationRoutes(_tbContext).registerRoutes();
+    HybreakRoutes(_tbContext).registerRoutes();
     UrlPageRoutes(_tbContext).registerRoutes();
     NoAuthRoutes(_tbContext).registerRoutes();
     MoreRoutes(_tbContext).registerRoutes();
